@@ -19,6 +19,8 @@ Breaking changes
 
 * `conn.query()` will now implicitly trigger a connection if `conn.connect()` was not already manually called.
 
+* `info` properties (`affectedRows`, `numRows`, `insertId`) are now returned as strings instead of integers because internally they are represented by 64-bit unsigned integers. JavaScript cannot represent 64-bit integers (just doubles), so for consistency they are left as strings so as not to potentially lose precision.
+
 
 Other new features/functionality
 ================================
